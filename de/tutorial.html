@@ -1,0 +1,81 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Dein erstes Video in Obrel | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">Zum Inhalt springen</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">Datenschutz</a><a href="support.html">Support</a><a aria-current="page" href="tutorial.html">Anleitung</a></nav><nav class="languages" aria-label="Language"><a href="../en/tutorial.html" lang="en">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../ja/tutorial.html" lang="ja">日本語</a><a href="../ko/tutorial.html" lang="ko">한국어</a><a href="../de/tutorial.html" lang="de" aria-current="true">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>Dein erstes Video in Obrel</h1>
+<p class="lead">Verbinde deinen Anbieter, erstelle aus einem Prompt einen Clip und prüfe das Ergebnis auf deinem Gerät.</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>Inhalt</strong><ol>
+<li><a href="#chapter-1">API-Schlüssel vorbereiten</a></li>
+<li><a href="#chapter-2">Anbieter hinzufügen</a></li>
+<li><a href="#chapter-3">Ersten Workflow erstellen</a></li>
+<li><a href="#chapter-4">Export und Fehlerbehebung</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>API-Schlüssel vorbereiten</h2>
+<div class="detail">
+<ol class="steps">
+<li>Registriere dich auf der offiziellen Website deines Anbieters oder melde dich dort an. Prüfe in der Entwicklerkonsole Modellzugriff, Preise und Datenschutz. Dein Anbieter legt die Bedingungen fest und rechnet direkt mit dir ab.</li>
+<li>Erstelle in der Schlüsselverwaltung einen API-Schlüssel und kopiere ihn an einen sicheren Ort. Er gehört weder in Prompts noch in Bildschirmfotos oder Supportanfragen.</li>
+<li>Suche in der API-Dokumentation nach der HTTPS-Basis-URL, der genauen Modell-ID und dem Protokoll. Für asynchrone Videos brauchst du auch die Pfade für Übermittlung und Status sowie das Ergebnisfeld.</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="Englische Ansicht vergrößern · API-Schlüssel vorbereiten"><img src="../guide/1.jpg" alt="API-Schlüssel vorbereiten">
+<span>Englische Ansicht vergrößern</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>Anbieter hinzufügen</h2>
+<div class="detail">
+<ol class="steps">
+<li>Öffne über das Zahnrad die „Einstellungen“ und wähle „Anbieter hinzufügen“. Gib unter „Anbietername“ einen Namen ein, den du leicht wiedererkennst.</li>
+<li>Trage unter „Basis-URL“ eine vertrauenswürdige HTTPS-Adresse ein, bei Bedarf mit Version wie in <code>https://api.example.com/v1</code>. Füge deinen Schlüssel unter „API-Schlüssel“ ein. Obrel sichert ihn nur im Schlüsselbund dieses Geräts und sendet ihn zur Anmeldung direkt an den gewählten Host.</li>
+<li>Trage unter „Modell-IDs“ die genauen IDs durch Kommas getrennt ein. Wähle unter „Protokoll“ für Text (<code>chat/completions</code>) oder Bilder (<code>images/generations</code>) „OpenAI-kompatibel“, für asynchrone Videos „Asynchrone Aufgabe“.</li>
+<li>Prüfe für asynchrone Videos, ob der Dienst die <code>Bearer</code>-Authentifizierung und die Felder model, prompt, duration und resolution unterstützt. Für „Übermittlungspfad“ ist tasks voreingestellt, für „Statuspfad“ <code>tasks/{id}</code>. Obrel ersetzt <code>{id}</code> durch die Aufgaben-ID.</li>
+<li>Vergleiche die Antwortfelder mit den Vorgaben. „Feld für Aufgaben-ID“ verwendet id, „Statusfeld“ verwendet status und „Ergebnisfeld“ verwendet <code>output.url</code>. Damit ist das Feld url in output gemeint. Es muss einen direkten HTTPS-Downloadlink enthalten, der ohne API-Schlüssel funktioniert.</li>
+<li>Wähle „Sichern“. Lass beim Bearbeiten das Schlüsselfeld leer, um den bisherigen Schlüssel zu behalten. Gib bei einer Änderung von Adresse, Pfaden oder Protokoll den Schlüssel erneut ein.</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="Englische Ansicht vergrößern · Anbieter hinzufügen"><img src="../guide/2.jpg" alt="Anbieter hinzufügen">
+<span>Englische Ansicht vergrößern</span></a>
+<a href="../guide/2b.jpg" aria-label="Englische Ansicht vergrößern · Anbieter hinzufügen"><img src="../guide/2b.jpg" alt="Anbieter hinzufügen">
+<span>Englische Ansicht vergrößern</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>Ersten Workflow erstellen</h2>
+<div class="detail">
+<ol class="steps">
+<li>Öffne die „Knotenbibliothek“ oder wähle … → „Knoten suchen …“. Füge „Text“ hinzu. Gib im „Inspektor“ einen kurzen Prompt ein, etwa „Ein Papierboot auf einem Teich im Morgenlicht“.</li>
+<li>Füge für ein OpenAI-kompatibles Bildmodell „Text zu Bild“ oder für ein asynchrones Videomodell „Text zu Video“ hinzu. Obrel macht aus einem erzeugten Bild einen zweisekündigen Standbildclip.</li>
+<li>Wähle den Generierungsknoten aus. Klicke im „Inspektor“ neben „Prompt“ auf „Verbinden“ und wähle deinen Knoten „Text“. Lege unter „Anbieter und Modell“ die passende Verbindung und das Modell fest.</li>
+<li>Wähle „Projekt sichern“ und einen Ordner. Öffne „Anfrage prüfen“. Prüfe Empfänger, Eingaben, Schlüsselnutzung, Verarbeitungsbedingungen und Kosten. Wenn du einverstanden bist, bestätige alle vier Punkte und wähle „Zustimmen und generieren“.</li>
+<li>Für ein Storyboard verbindest du „Text“ mit „Storyboard (API)“ und wählst ein passendes Textmodell. Mit „Bearbeitbare Prompt-Knoten hinzufügen“ kannst du anschließend jede Einstellung einzeln bearbeiten.</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="Englische Ansicht vergrößern · Ersten Workflow erstellen"><img src="../guide/3.jpg" alt="Ersten Workflow erstellen">
+<span>Englische Ansicht vergrößern</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>Export und Fehlerbehebung</h2>
+<div class="detail">
+<ol class="steps">
+<li>Füge nach der Generierung „Video exportieren“ hinzu. Wähle neben „Video“ die Option „Verbinden“ und den erzeugten Clip. Wähle „Ausführen“ (▶), prüfe die Vorschau und wähle „Projekt sichern“.</li>
+<li>Filme mit KI-Material bleiben zur lokalen Ansicht im <code>.obrel</code>-Projekt. Nur Filme ohne KI-Material, die die Exportprüfung bestehen, kannst du über … → „Video sichern …“ in einem Ordner sichern.</li>
+<li>Ungültiger Schlüssel? Prüfe Host, Konto und Modellzugriff. Ersetze einen abgelaufenen oder widerrufenen Schlüssel in den „Einstellungen“.</li>
+<li>Zu wenig Guthaben? Prüfe vor einem weiteren Versuch beim Anbieter dein Guthaben, die Nutzungsgrenze und das verfügbare Kontingent.</li>
+<li>Wähle bei einem Fehler den Knoten aus und lies die Meldung im „Inspektor“. Nutze „Ursprünglichen Auftrag fortsetzen“, falls verfügbar. Ist der Status unklar, prüfe die Konsole des Anbieters. Obrel sendet die Anfrage nicht automatisch erneut. Eine neue Anfrage kann weitere Kosten verursachen.</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="Englische Ansicht vergrößern · Export und Fehlerbehebung"><img src="../guide/4.jpg" alt="Export und Fehlerbehebung">
+<span>Englische Ansicht vergrößern</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ Zurück zum Inhalt</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>Kontakt: <a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">Datenschutz des Hostings</a></div></footer></body></html>

@@ -1,0 +1,81 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Obrel로 첫 영상 만들기 | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">개인정보</a><a href="support.html">지원</a><a aria-current="page" href="tutorial.html">튜토리얼</a></nav><nav class="languages" aria-label="Language"><a href="../en/tutorial.html" lang="en">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../ja/tutorial.html" lang="ja">日本語</a><a href="../ko/tutorial.html" lang="ko" aria-current="true">한국어</a><a href="../de/tutorial.html" lang="de">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>Obrel로 첫 영상 만들기</h1>
+<p class="lead">서비스 제공업체를 연결하고 프롬프트로 클립을 만든 다음 기기에서 결과를 확인하세요.</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>목차</strong><ol>
+<li><a href="#chapter-1">API 키 준비하기</a></li>
+<li><a href="#chapter-2">서비스 제공업체 추가하기</a></li>
+<li><a href="#chapter-3">첫 워크플로 만들기</a></li>
+<li><a href="#chapter-4">내보내기와 문제 해결</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>API 키 준비하기</h2>
+<div class="detail">
+<ol class="steps">
+<li>이용할 서비스의 공식 사이트에서 가입하거나 로그인하세요. 개발자 콘솔에서 모델 권한, 요금, 데이터 처리 약관을 확인하세요. 서비스 제공업체가 자체 기준에 따라 계정에 요금을 청구합니다.</li>
+<li>키 관리 화면에서 API 키를 만들고 복사해 안전하게 보관하세요. 프롬프트, 스크린샷, 문의 메시지에 키를 넣지 마세요.</li>
+<li>API 문서에서 HTTPS 기본 주소, 정확한 모델 ID, 프로토콜을 확인하세요. 비동기 영상에는 작업 제출 경로, 상태 확인 경로, 결과 필드도 필요합니다.</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="영어 화면 확대 · API 키 준비하기"><img src="../guide/1.jpg" alt="API 키 준비하기">
+<span>영어 화면 확대</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>서비스 제공업체 추가하기</h2>
+<div class="detail">
+<ol class="steps">
+<li>톱니바퀴로 ‘설정’을 열고 ‘서비스 제공업체 추가’를 선택하세요. ‘서비스 제공업체 이름’에 알아보기 쉬운 이름을 입력하세요.</li>
+<li>‘기본 URL’에 신뢰하는 HTTPS 주소를 입력하세요. 필요한 경우 <code>https://api.example.com/v1</code> 처럼 버전을 포함하세요. ‘API 키’에 키를 붙여 넣으세요. 키는 이 기기의 키체인에만 저장되며 인증 시 선택한 호스트로 직접 전송됩니다.</li>
+<li>‘모델 ID’에 정확한 ID를 쉼표로 구분해 입력하세요. ‘프로토콜’에서 텍스트(<code>chat/completions</code>)와 이미지(<code>images/generations</code>)는 ‘OpenAI 호환’, 비동기 영상은 ‘비동기 작업’을 선택하세요.</li>
+<li>비동기 서비스가 <code>Bearer</code> 인증과 model, prompt, duration, resolution 필드를 지원하는지 확인하세요. ‘제출 경로’의 기본값은 tasks, ‘상태 조회 경로’의 기본값은 <code>tasks/{id}</code>입니다. <code>{id}</code>는 실제 작업 ID로 바뀝니다.</li>
+<li>응답 필드를 확인하세요. ‘작업 ID 필드’의 기본값은 id, ‘상태 필드’는 status, ‘결과 필드’는 <code>output.url</code>입니다. output 안의 url은 API 키 없이 다운로드할 수 있는 HTTPS 직접 링크여야 합니다.</li>
+<li>‘저장’을 선택하세요. 편집할 때 키를 비워 두면 기존 키가 유지됩니다. 주소, 경로, 프로토콜을 변경하면 키를 다시 입력하세요.</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="영어 화면 확대 · 서비스 제공업체 추가하기"><img src="../guide/2.jpg" alt="서비스 제공업체 추가하기">
+<span>영어 화면 확대</span></a>
+<a href="../guide/2b.jpg" aria-label="영어 화면 확대 · 서비스 제공업체 추가하기"><img src="../guide/2b.jpg" alt="서비스 제공업체 추가하기">
+<span>영어 화면 확대</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>첫 워크플로 만들기</h2>
+<div class="detail">
+<ol class="steps">
+<li>‘노드 라이브러리’를 열거나 … → ‘노드 찾기…’를 선택하세요. ‘텍스트’를 추가하고 ‘속성 패널’에 ‘새벽 연못에 떠 있는 종이배’ 같은 짧은 문장을 입력하세요.</li>
+<li>OpenAI 호환 이미지 모델에는 ‘텍스트로 이미지 생성’, 비동기 영상 모델에는 ‘텍스트로 영상 생성’을 추가하세요. 생성한 이미지는 2초 길이의 정지 영상으로 변환됩니다.</li>
+<li>생성 노드를 선택하세요. ‘속성 패널’에서 ‘프롬프트’ 옆의 ‘연결’을 누르고 앞서 만든 ‘텍스트’ 노드를 선택하세요. ‘서비스 제공업체 및 모델’에서 작업에 맞는 연결과 모델을 고르세요.</li>
+<li>‘프로젝트 저장’으로 폴더를 선택하고 ‘요청 검토’를 여세요. 수신처, 입력 내용, 키 사용, 처리 약관과 요금을 확인하세요. 동의하면 네 항목을 모두 체크하고 ‘동의하고 생성’을 누르세요.</li>
+<li>스토리보드가 필요하면 ‘텍스트’를 ‘스토리보드(API)’에 연결하고 호환되는 텍스트 모델을 고르세요. 생성 후 ‘편집 가능한 프롬프트 노드 추가’로 장면별 문구를 편집할 수 있습니다.</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="영어 화면 확대 · 첫 워크플로 만들기"><img src="../guide/3.jpg" alt="첫 워크플로 만들기">
+<span>영어 화면 확대</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>내보내기와 문제 해결</h2>
+<div class="detail">
+<ol class="steps">
+<li>생성 후 ‘영상 내보내기’를 추가하세요. ‘영상’ 옆에서 ‘연결’을 누르고 생성한 클립을 고르세요. ‘실행’(▶)으로 결과를 미리 본 뒤 ‘프로젝트 저장’을 선택하세요.</li>
+<li>AI 소재가 들어간 영상은 <code>.obrel</code> 프로젝트에 저장해 기기에서만 확인할 수 있습니다. AI 소재가 없고 내보내기 검사를 통과한 영상은 … → ‘영상 저장…’에서 폴더를 골라 별도로 저장할 수 있습니다.</li>
+<li>키가 유효하지 않으면 호스트, 계정, 모델 권한을 확인하세요. 만료되거나 폐기된 키는 ‘설정’에서 교체하세요.</li>
+<li>잔액이 부족하면 서비스 제공업체의 결제 화면에서 잔액, 사용 한도와 남은 할당량을 확인한 뒤 다시 시도하세요.</li>
+<li>작업 실패 시 생성 노드를 선택해 ‘속성 패널’의 메시지를 확인하세요. ‘기존 작업 재개’가 보이면 선택하세요. 제출 여부가 불분명하면 제공업체 콘솔을 먼저 확인하세요. Obrel은 자동으로 다시 제출하지 않습니다. 새 요청에는 요금이 추가로 발생할 수 있습니다.</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="영어 화면 확대 · 내보내기와 문제 해결"><img src="../guide/4.jpg" alt="내보내기와 문제 해결">
+<span>영어 화면 확대</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ 목차로 돌아가기</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>연락처: <a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">호스팅 개인정보</a></div></footer></body></html>

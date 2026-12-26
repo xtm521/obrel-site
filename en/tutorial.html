@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Your first video in Obrel | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">Skip to content</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a aria-current="page" href="tutorial.html">Tutorial</a></nav><nav class="languages" aria-label="Language"><a href="../en/tutorial.html" lang="en" aria-current="true">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../ja/tutorial.html" lang="ja">日本語</a><a href="../ko/tutorial.html" lang="ko">한국어</a><a href="../de/tutorial.html" lang="de">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>Your first video in Obrel</h1>
+<p class="lead">Connect your provider, turn a prompt into a clip and review the result on your device.</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>Contents</strong><ol>
+<li><a href="#chapter-1">Get your API key</a></li>
+<li><a href="#chapter-2">Add a provider</a></li>
+<li><a href="#chapter-3">Build your first workflow</a></li>
+<li><a href="#chapter-4">Export and troubleshoot</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>Get your API key</h2>
+<div class="detail">
+<ol class="steps">
+<li>Sign in or register on your provider’s official site. In its developer console, check model access, prices and data policies. Your provider sets the terms and bills your account.</li>
+<li>Create an API key in the credentials section. Copy it privately. Never put it in a prompt, a screenshot or a support message.</li>
+<li>Find the HTTPS base URL, exact model ID and API format in the provider’s documentation. An asynchronous video service also needs a task submission path, a status path and a result field.</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="Enlarge screenshot · Get your API key"><img src="../guide/1.jpg" alt="Get your API key">
+<span>Enlarge screenshot</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>Add a provider</h2>
+<div class="detail">
+<ol class="steps">
+<li>Open Settings with the gear and choose Add Provider. In Provider Name, give the connection a name you will recognize.</li>
+<li>For Base URL, enter the trusted HTTPS address, including the API version if required, such as <code>https://api.example.com/v1</code>. Paste your key in API Key. Obrel stores it in this device’s Keychain and sends it directly to the selected host for authentication.</li>
+<li>In Model IDs, enter exact IDs separated by commas. Under Protocol, choose OpenAI Compatible for text (<code>chat/completions</code>) or images (<code>images/generations</code>), or Async Task for video.</li>
+<li>For asynchronous video, check that your service accepts <code>Bearer</code> authentication and the fields model, prompt, duration and resolution. Submit Path defaults to tasks. Status Path defaults to <code>tasks/{id}</code>, where <code>{id}</code> is replaced by the task ID.</li>
+<li>Check the response fields. The defaults are id for Task ID Field, status for Status Field and <code>output.url</code> for Result Field. The dot means the url inside output. Use a direct HTTPS download link that works without the API key.</li>
+<li>Choose Save. When editing, leave the key blank to keep it. Reenter the key if you change the address, endpoint paths or protocol.</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="Enlarge screenshot · Add a provider"><img src="../guide/2.jpg" alt="Add a provider">
+<span>Enlarge screenshot</span></a>
+<a href="../guide/2b.jpg" aria-label="Enlarge screenshot · Add a provider"><img src="../guide/2b.jpg" alt="Add a provider">
+<span>Enlarge screenshot</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>Build your first workflow</h2>
+<div class="detail">
+<ol class="steps">
+<li>Open the Node Library or choose … → “Find Node…” and add Text. In the Inspector, type a short prompt such as “A paper boat on a pond at dawn.”</li>
+<li>Add Text to Image for an OpenAI-compatible image model, or Text to Video for an asynchronous video model. Obrel turns a generated image into a two-second still clip.</li>
+<li>Select the generation node. In the Inspector, choose Connect beside Prompt and select your Text node. Under Provider &amp; Model, pick the connection and model for that task.</li>
+<li>Choose Save Project and select a folder. Open Review Request. Check the recipient, inputs, key use, processing terms and fee. If you agree, confirm all four items and choose Agree and generate.</li>
+<li>For an outline, connect Text to Storyboard (API) and choose a compatible text model. After generation, choose Add editable prompt nodes to edit the shots separately.</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="Enlarge screenshot · Build your first workflow"><img src="../guide/3.jpg" alt="Build your first workflow">
+<span>Enlarge screenshot</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>Export and troubleshoot</h2>
+<div class="detail">
+<ol class="steps">
+<li>After generation, add Export Video. Beside Video, choose Connect and select the clip from the generation node. Choose Run (▶), review the result and choose Save Project.</li>
+<li>Films containing AI material stay in the <code>.obrel</code> project for local review. For a film with only non-AI footage that passes the export checks, choose … → Save Video… and select a folder.</li>
+<li>Invalid key? Check the host, account and model permissions. Replace an expired or revoked key in Settings.</li>
+<li>Insufficient balance? Check your provider’s billing console, usage limit and remaining quota before trying again.</li>
+<li>If a task fails, select its node and read the message in the Inspector. Use Resume original task when available. If the outcome is unclear, check the provider’s console. Obrel won’t resubmit automatically. Sending a new request may cost extra.</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="Enlarge screenshot · Export and troubleshoot"><img src="../guide/4.jpg" alt="Export and troubleshoot">
+<span>Enlarge screenshot</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ Back to contents</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>Contact: <a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">Hosting privacy</a></div></footer></body></html>

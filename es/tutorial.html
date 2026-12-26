@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Tu primer vídeo en Obrel | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">Saltar al contenido</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">Privacidad</a><a href="support.html">Soporte</a><a aria-current="page" href="tutorial.html">Tutorial</a></nav><nav class="languages" aria-label="Language"><a href="../en/tutorial.html" lang="en">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../ja/tutorial.html" lang="ja">日本語</a><a href="../ko/tutorial.html" lang="ko">한국어</a><a href="../de/tutorial.html" lang="de">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es" aria-current="true">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>Tu primer vídeo en Obrel</h1>
+<p class="lead">Conecta tu proveedor, genera un clip a partir de una indicación y revisa el resultado en tu dispositivo.</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>Contenido</strong><ol>
+<li><a href="#chapter-1">Preparar la clave de API</a></li>
+<li><a href="#chapter-2">Añadir un proveedor</a></li>
+<li><a href="#chapter-3">Crear tu primer flujo de trabajo</a></li>
+<li><a href="#chapter-4">Exportar y resolver problemas</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>Preparar la clave de API</h2>
+<div class="detail">
+<ol class="steps">
+<li>Regístrate o inicia sesión en el sitio oficial de tu proveedor. En la consola para desarrolladores, comprueba el acceso a los modelos, las tarifas y el uso de los datos. Tu proveedor cobra a tu cuenta según sus condiciones.</li>
+<li>Crea una clave de API en la sección de credenciales y cópiala en un lugar seguro. Nunca la incluyas en indicaciones, capturas de pantalla ni mensajes de soporte.</li>
+<li>Busca en la documentación de la API la URL base HTTPS, el ID exacto del modelo y el protocolo. Para vídeo asíncrono, localiza también las rutas de envío y de consulta de estado, además del campo de resultado.</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="Ampliar captura en inglés · Preparar la clave de API"><img src="../guide/1.jpg" alt="Preparar la clave de API">
+<span>Ampliar captura en inglés</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>Añadir un proveedor</h2>
+<div class="detail">
+<ol class="steps">
+<li>Abre «Ajustes» con el engranaje y elige «Añadir proveedor». En «Nombre del proveedor», asigna un nombre fácil de reconocer a la conexión.</li>
+<li>En «URL base», introduce una dirección HTTPS de confianza, con la versión si es necesaria, por ejemplo <code>https://api.example.com/v1</code>. Pega la clave en «Clave de API». Obrel solo la guarda en el llavero de este dispositivo y la envía directamente al servidor elegido para autenticarte.</li>
+<li>En «ID de modelos», separa los ID exactos con comas. En «Protocolo», elige «Compatible con OpenAI» para texto (<code>chat/completions</code>) o imágenes (<code>images/generations</code>), o «Tarea asíncrona» para vídeo asíncrono.</li>
+<li>Para el vídeo asíncrono, comprueba que el servicio admita la autenticación <code>Bearer</code> y los campos model, prompt, duration y resolution. «Ruta de envío» usa tasks y «Ruta de estado» usa <code>tasks/{id}</code> de forma predeterminada. Obrel sustituye <code>{id}</code> por el ID de la tarea.</li>
+<li>Revisa la respuesta. Por defecto, «Campo de ID de tarea» usa id, «Campo de estado» usa status y «Campo de resultado» usa <code>output.url</code>. El campo url dentro de output debe contener un enlace de descarga directa HTTPS que funcione sin la clave de API.</li>
+<li>Elige «Guardar». Al editar, deja la clave en blanco para conservar la anterior. Si cambias de dirección, ruta o protocolo, vuelve a introducirla.</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="Ampliar captura en inglés · Añadir un proveedor"><img src="../guide/2.jpg" alt="Añadir un proveedor">
+<span>Ampliar captura en inglés</span></a>
+<a href="../guide/2b.jpg" aria-label="Ampliar captura en inglés · Añadir un proveedor"><img src="../guide/2b.jpg" alt="Añadir un proveedor">
+<span>Ampliar captura en inglés</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>Crear tu primer flujo de trabajo</h2>
+<div class="detail">
+<ol class="steps">
+<li>Abre la «Biblioteca de nodos» o elige … → «Buscar nodo…». Añade «Texto» y escribe una indicación breve en el «Inspector», por ejemplo «Un barco de papel en un estanque al amanecer».</li>
+<li>Añade «De texto a imagen» para un modelo de imagen compatible con OpenAI o «De texto a vídeo» para un modelo de vídeo asíncrono. Obrel convierte la imagen generada en un plano fijo de dos segundos.</li>
+<li>Selecciona el nodo de generación. En el «Inspector», elige «Conectar» junto a «Indicación» y selecciona el nodo «Texto». En «Proveedor y modelo», elige la conexión y el modelo adecuados.</li>
+<li>Elige «Guardar proyecto» y selecciona una carpeta. Abre «Revisar solicitud». Revisa el destinatario, los datos, el uso de la clave, las condiciones de tratamiento y el coste. Si estás de acuerdo, marca las cuatro casillas y elige «Aceptar y generar».</li>
+<li>Para crear un guion gráfico, conecta «Texto» a «Guion gráfico (API)» y elige un modelo de texto compatible. Tras la generación, selecciona «Añadir nodos de indicaciones editables» para editar cada plano.</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="Ampliar captura en inglés · Crear tu primer flujo de trabajo"><img src="../guide/3.jpg" alt="Crear tu primer flujo de trabajo">
+<span>Ampliar captura en inglés</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>Exportar y resolver problemas</h2>
+<div class="detail">
+<ol class="steps">
+<li>Tras la generación, añade «Exportar vídeo». Junto a «Vídeo», elige «Conectar» y selecciona el clip generado. Elige «Ejecutar» (▶), comprueba el resultado y selecciona «Guardar proyecto».</li>
+<li>Las películas con contenido de IA se guardan en el proyecto <code>.obrel</code> para revisarlas en el dispositivo. Si el vídeo no contiene material de IA y supera los controles de exportación, elige … → «Guardar vídeo…» y selecciona una carpeta.</li>
+<li>¿Clave no válida? Comprueba el servidor, la cuenta y los permisos del modelo. Si la clave ha caducado o se ha revocado, cámbiala en «Ajustes».</li>
+<li>¿Saldo insuficiente? Antes de volver a intentarlo, comprueba el saldo, los límites de uso y la cuota disponible en la sección de facturación de tu proveedor.</li>
+<li>Si una tarea falla, selecciona el nodo y consulta el mensaje en el «Inspector». Usa «Reanudar tarea original» si está disponible. Si no sabes si se envió la solicitud, consulta la consola del proveedor. Obrel no vuelve a enviarla automáticamente. Una nueva solicitud puede tener otro coste.</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="Ampliar captura en inglés · Exportar y resolver problemas"><img src="../guide/4.jpg" alt="Exportar y resolver problemas">
+<span>Ampliar captura en inglés</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ Volver al contenido</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>Contacto: <a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">Privacidad del alojamiento</a></div></footer></body></html>

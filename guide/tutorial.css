@@ -1,0 +1,68 @@
+html { scroll-padding-top: 16px; }
+/* Inherit the support site's color, type and contrast settings. */
+main {
+  padding-block: 40px;
+  overflow-wrap: anywhere;
+}
+h1 { text-wrap: balance; font-size: clamp(32px, 4vw, 46px); margin-bottom: 12px; }
+.lead { font-size: 19px; margin: 0; max-width: 70ch; }
+.layout { gap: 40px; margin-top: 40px; }
+.toc strong { color: var(--muted); }
+.toc li::marker, .steps li::marker { color: var(--link); font-weight: 650; }
+.toc li { padding-inline-start: 4px; }
+.article { max-width: none; }
+section { scroll-margin-top: 0; border-left: none; padding: 0 0 40px; margin: 0; }
+section + section { padding-top: 32px; border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); }
+section:target h2 { color: var(--link); }
+h2 { text-wrap: balance; }
+h2 span { font-variant-numeric: tabular-nums; color: var(--link); margin-right: 0.5rem; }
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(185px, 32%);
+  align-items: start;
+  gap: 32px;
+}
+.steps { padding-inline-start: 1.4em; margin: 0; }
+.steps li { padding-inline-start: .35em; margin-bottom: .8em; }
+.steps li:last-child { margin-bottom: 0; }
+code {
+  font: 0.9em/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+}
+figure { margin: 0; text-align: center; }
+figure a { display: block; margin: auto; }
+figure a + a { margin-top: 1.5rem; }
+figure a:hover { text-decoration-thickness: 2px; }
+figure a:hover img { opacity: 0.9; }
+figure img {
+  display: block;
+  width: 100%;
+  max-height: 32rem;
+  object-fit: contain;
+}
+figure span { display: inline-block; margin-top: .6em; font-size: 14px; line-height: 1.4; }
+article > a { font-size: 16px; }
+@media (min-width:801px) and (max-width:1100px) {
+  .layout { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+  .detail { gap: 20px; }
+}
+@media (max-width:680px) {
+  .brand { flex-basis: 100%; }
+  header nav:first-child { row-gap: 0; font-size: 15px; }
+  main { padding-block: 28px; }
+  .lead { font-size: 17px; }
+  .layout { margin-top: 24px; }
+  .toc { margin-bottom: 32px; }
+  .detail { display: block; }
+  figure { margin: 1.4rem auto 0; max-width: 320px; }
+}
+@media (max-height:480px) {
+  .toc { position: static; }
+}
+@media print {
+  header, footer, .skip, .toc, article > a { display: none; }
+  .layout { display: block; }
+  h2 { break-after: avoid; }
+  figure, li { break-inside: avoid; }
+}

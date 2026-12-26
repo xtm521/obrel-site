@@ -1,0 +1,81 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Obrel で初めての動画を作る | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">本文へスキップ</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">プライバシー</a><a href="support.html">サポート</a><a aria-current="page" href="tutorial.html">チュートリアル</a></nav><nav class="languages" aria-label="Language"><a href="../en/tutorial.html" lang="en">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../ja/tutorial.html" lang="ja" aria-current="true">日本語</a><a href="../ko/tutorial.html" lang="ko">한국어</a><a href="../de/tutorial.html" lang="de">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>Obrel で初めての動画を作る</h1>
+<p class="lead">プロバイダを接続し、プロンプトからクリップを作成して端末上で確認します。</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>目次</strong><ol>
+<li><a href="#chapter-1">API キーを準備する</a></li>
+<li><a href="#chapter-2">サービスを追加する</a></li>
+<li><a href="#chapter-3">初めてのワークフロー</a></li>
+<li><a href="#chapter-4">書き出しとトラブル対処</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>API キーを準備する</h2>
+<div class="detail">
+<ol class="steps">
+<li>利用するサービスの公式サイトでアカウントを作成するか、ログインします。開発者コンソールでモデルの利用権限、料金、データの取り扱いを確認します。料金は提供元の規定に従って請求されます。</li>
+<li>キーの管理画面で API キーを作成し、コピーして大切に保管します。プロンプト、スクリーンショット、問い合わせにキーを含めないでください。</li>
+<li>API の資料で HTTPS のベース URL、正確なモデル ID、対応するプロトコルを確認します。非同期の動画生成では、送信と状態確認のパス、結果のフィールドも必要です。</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="英語画面のスクリーンショットを拡大 · API キーを準備する"><img src="../guide/1.jpg" alt="API キーを準備する">
+<span>英語画面のスクリーンショットを拡大</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>サービスを追加する</h2>
+<div class="detail">
+<ol class="steps">
+<li>歯車から「設定」を開き、「プロバイダを追加」を選びます。「プロバイダ名」には区別しやすい名前を入力します。</li>
+<li>「ベースURL」に信頼できる HTTPS アドレスを入力します。必要に応じて <code>https://api.example.com/v1</code> のようにバージョンを含めます。「APIキー」にキーを貼り付けます。キーはこの端末のキーチェーンにのみ保存され、認証時に選択したホストへ直接送られます。</li>
+<li>「モデルID」に正確な ID を半角コンマで区切って入力します。「プロトコル」はテキスト（<code>chat/completions</code>）や画像（<code>images/generations</code>）なら「OpenAI互換」、非同期の動画なら「非同期タスク」を選びます。</li>
+<li>非同期の場合は <code>Bearer</code> 認証と model、prompt、duration、resolution に対応しているか確認します。「送信パス」の初期値は tasks、「ステータス確認パス」は <code>tasks/{id}</code> です。<code>{id}</code> は実際のタスク ID に置き換わります。</li>
+<li>応答の形式を確認します。「タスクIDのフィールド」の初期値は id、「ステータスのフィールド」は status、「結果のフィールド」は <code>output.url</code> です。これは output 内の url を指し、API キーを付けずに取得できる HTTPS の直接リンクが必要です。</li>
+<li>「保存」を選びます。編集時にキーを空欄にすると元のキーが維持されます。アドレス、パス、プロトコルを変更した場合は再入力します。</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="英語画面のスクリーンショットを拡大 · サービスを追加する"><img src="../guide/2.jpg" alt="サービスを追加する">
+<span>英語画面のスクリーンショットを拡大</span></a>
+<a href="../guide/2b.jpg" aria-label="英語画面のスクリーンショットを拡大 · サービスを追加する"><img src="../guide/2b.jpg" alt="サービスを追加する">
+<span>英語画面のスクリーンショットを拡大</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>初めてのワークフロー</h2>
+<div class="detail">
+<ol class="steps">
+<li>「ノードライブラリ」を開くか、… →「ノードを検索…」を選びます。「テキスト」を追加し、「インスペクタ」で「夜明けの池に浮かぶ紙の舟」など短い文を入力します。</li>
+<li>OpenAI 互換の画像モデルなら「テキストから画像」、非同期の動画モデルなら「テキストからビデオ」を追加します。生成した画像は 2 秒間の静止映像になります。</li>
+<li>生成ノードを選び、「インスペクタ」の「プロンプト」の横で「接続」を押し、先ほどの「テキスト」を選びます。「プロバイダとモデル」で用途に合う接続先とモデルを選びます。</li>
+<li>「プロジェクトを保存」でフォルダを選び、「リクエストを確認」を開きます。送信先、入力、キーの使用、処理条件と料金を確認します。同意する場合は 4 項目にチェックを入れ、「同意して生成」を選びます。</li>
+<li>絵コンテを作るには「テキスト」を「絵コンテ（API）」に接続し、対応するテキストモデルを選びます。生成後に「編集可能なプロンプトノードを追加」でショットごとに編集できます。</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="英語画面のスクリーンショットを拡大 · 初めてのワークフロー"><img src="../guide/3.jpg" alt="初めてのワークフロー">
+<span>英語画面のスクリーンショットを拡大</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>書き出しとトラブル対処</h2>
+<div class="detail">
+<ol class="steps">
+<li>生成後に「ビデオを書き出す」を追加します。「ビデオ」の横で「接続」を選び、生成したクリップを指定します。「実行」（▶）で映像を確認し、「プロジェクトを保存」を選びます。</li>
+<li>AI 素材を含む作品は <code>.obrel</code> プロジェクト内に保存し、端末上で確認できます。AI 素材を含まず、書き出しのチェックを通過した場合のみ、… →「ビデオを保存…」で保存先を選べます。</li>
+<li>キーが無効な場合はホスト、アカウント、モデル権限を確認します。期限切れや失効の場合は「設定」でキーを更新します。</li>
+<li>残高不足の場合は、提供元の請求画面で残高、利用上限と残りの利用枠を確認してから再試行します。</li>
+<li>失敗したら生成ノードを選び、「インスペクタ」のメッセージを確認します。「元の処理を再開」があれば選びます。送信結果が不明な場合は提供元のコンソールを確認します。自動で再送されることはありません。再送には追加料金がかかる場合があります。</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="英語画面のスクリーンショットを拡大 · 書き出しとトラブル対処"><img src="../guide/4.jpg" alt="書き出しとトラブル対処">
+<span>英語画面のスクリーンショットを拡大</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ 目次に戻る</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>連絡先: <a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">ホスティングのプライバシー</a></div></footer></body></html>

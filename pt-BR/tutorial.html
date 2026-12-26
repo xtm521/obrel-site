@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Seu primeiro vídeo no Obrel | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">Pular para o conteúdo</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">Privacidade</a><a href="support.html">Suporte</a><a aria-current="page" href="tutorial.html">Tutorial</a></nav><nav class="languages" aria-label="Language"><a href="../en/tutorial.html" lang="en">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../ja/tutorial.html" lang="ja">日本語</a><a href="../ko/tutorial.html" lang="ko">한국어</a><a href="../de/tutorial.html" lang="de">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR" aria-current="true">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>Seu primeiro vídeo no Obrel</h1>
+<p class="lead">Conecte seu provedor, crie um clipe a partir de um prompt e confira o resultado no dispositivo.</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>Conteúdo</strong><ol>
+<li><a href="#chapter-1">Preparar a chave de API</a></li>
+<li><a href="#chapter-2">Adicionar um provedor</a></li>
+<li><a href="#chapter-3">Criar seu primeiro fluxo de trabalho</a></li>
+<li><a href="#chapter-4">Exportar e resolver problemas</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>Preparar a chave de API</h2>
+<div class="detail">
+<ol class="steps">
+<li>Crie uma conta ou entre no site oficial do seu provedor. No console de desenvolvimento, confira o acesso aos modelos, os preços e o uso dos dados. O provedor cobra da sua conta conforme as próprias regras.</li>
+<li>Crie uma chave de API na área de credenciais e copie-a para um local seguro. Nunca inclua a chave em prompts, capturas de tela ou mensagens de suporte.</li>
+<li>Consulte a documentação da API para obter a URL base HTTPS, o ID exato do modelo e o protocolo. Para vídeos assíncronos, localize também os caminhos de envio e consulta de status e o campo de resultado.</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="Ampliar captura em inglês · Preparar a chave de API"><img src="../guide/1.jpg" alt="Preparar a chave de API">
+<span>Ampliar captura em inglês</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>Adicionar um provedor</h2>
+<div class="detail">
+<ol class="steps">
+<li>Abra os “Ajustes” pela engrenagem e escolha “Adicionar provedor”. Em “Nome do provedor”, dê à conexão um nome fácil de reconhecer.</li>
+<li>Em “URL base”, insira um endereço HTTPS confiável, incluindo a versão se necessário, como em <code>https://api.example.com/v1</code>. Cole a chave em “Chave de API”. O Obrel a salva apenas no Keychain deste dispositivo e a envia diretamente ao servidor escolhido para autenticação.</li>
+<li>Em “IDs dos modelos”, separe os IDs exatos com vírgulas. Em “Protocolo”, escolha “Compatível com OpenAI” para texto (<code>chat/completions</code>) ou imagens (<code>images/generations</code>), ou “Tarefa assíncrona” para vídeos assíncronos.</li>
+<li>Para vídeos assíncronos, confira se o serviço aceita a autenticação <code>Bearer</code> e os campos model, prompt, duration e resolution. Os valores padrão são tasks em “Caminho de envio” e <code>tasks/{id}</code> em “Caminho de status”. O Obrel substitui <code>{id}</code> pelo ID da tarefa.</li>
+<li>Confira os campos da resposta. Por padrão, “Campo de ID da tarefa” usa id, “Campo de status” usa status e “Campo de resultado” usa <code>output.url</code>. O campo url dentro de output deve conter um link HTTPS para download direto sem a chave de API.</li>
+<li>Escolha “Salvar”. Ao editar, deixe a chave em branco para manter a anterior. Se mudar o endereço, o caminho ou o protocolo, insira a chave novamente.</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="Ampliar captura em inglês · Adicionar um provedor"><img src="../guide/2.jpg" alt="Adicionar um provedor">
+<span>Ampliar captura em inglês</span></a>
+<a href="../guide/2b.jpg" aria-label="Ampliar captura em inglês · Adicionar um provedor"><img src="../guide/2b.jpg" alt="Adicionar um provedor">
+<span>Ampliar captura em inglês</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>Criar seu primeiro fluxo de trabalho</h2>
+<div class="detail">
+<ol class="steps">
+<li>Abra a “Biblioteca de nós” ou escolha … → “Buscar nó…”. Adicione “Texto” e escreva um prompt curto no “Inspetor”, por exemplo “Um barquinho de papel no lago ao amanhecer”.</li>
+<li>Adicione “De texto para imagem” para um modelo de imagem compatível com OpenAI ou “De texto para vídeo” para um modelo de vídeo assíncrono. O Obrel transforma a imagem gerada em um clipe estático de dois segundos.</li>
+<li>Selecione o nó de geração. No “Inspetor”, escolha “Conectar” ao lado de “Prompt” e selecione o nó “Texto”. Em “Provedor e modelo”, escolha a conexão e o modelo adequados.</li>
+<li>Escolha “Salvar projeto” e selecione uma pasta. Abra “Revisar solicitação”. Confira o destinatário, os dados, o uso da chave, os termos de processamento e o custo. Se concordar, marque os quatro itens e escolha “Aceitar e gerar”.</li>
+<li>Para criar um storyboard, conecte “Texto” a “Storyboard (API)” e escolha um modelo de texto compatível. Depois da geração, selecione “Adicionar nós de prompt editáveis” para editar cada cena.</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="Ampliar captura em inglês · Criar seu primeiro fluxo de trabalho"><img src="../guide/3.jpg" alt="Criar seu primeiro fluxo de trabalho">
+<span>Ampliar captura em inglês</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>Exportar e resolver problemas</h2>
+<div class="detail">
+<ol class="steps">
+<li>Após a geração, adicione “Exportar vídeo”. Ao lado de “Vídeo”, escolha “Conectar” e selecione o clipe gerado. Escolha “Executar” (▶), confira o resultado e selecione “Salvar projeto”.</li>
+<li>Filmes com conteúdo de IA ficam no projeto <code>.obrel</code> para revisão local. Se o filme não tiver material de IA e passar nas verificações de exportação, escolha … → “Salvar vídeo…” e selecione uma pasta.</li>
+<li>Chave inválida? Confira o servidor, a conta e as permissões do modelo. Se a chave tiver expirado ou sido revogada, troque-a nos “Ajustes”.</li>
+<li>Saldo insuficiente? Antes de tentar de novo, verifique o saldo, o limite de uso e a cota restante na área de cobrança do provedor.</li>
+<li>Se uma tarefa falhar, selecione o nó e confira a mensagem no “Inspetor”. Use “Retomar tarefa original” quando disponível. Em caso de dúvida, consulte o console do provedor. O Obrel não reenvia solicitações automaticamente. Um novo envio pode gerar outra cobrança.</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="Ampliar captura em inglês · Exportar e resolver problemas"><img src="../guide/4.jpg" alt="Exportar e resolver problemas">
+<span>Ampliar captura em inglês</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ Voltar ao início</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>Contato: <a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">Privacidade da hospedagem</a></div></footer></body></html>
