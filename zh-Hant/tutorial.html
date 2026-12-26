@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>用 Obrel 製作第一部影片 | Obrel 1.1.0</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide/tutorial.css"></head><body><a class="skip" href="#content">跳至主要內容</a><header><nav aria-label="Obrel"><a class="brand" href="index.html">Obrel</a><a href="privacy.html">隱私權政策</a><a href="support.html">支援</a><a aria-current="page" href="tutorial.html">教學</a></nav><nav class="languages" aria-label="語言"><a href="../en/tutorial.html" lang="en">English</a><a href="../zh-Hans/tutorial.html" lang="zh-Hans">简体中文</a><a href="../zh-Hant/tutorial.html" lang="zh-Hant" aria-current="true">繁體中文</a><a href="../ja/tutorial.html" lang="ja">日本語</a><a href="../ko/tutorial.html" lang="ko">한국어</a><a href="../de/tutorial.html" lang="de">Deutsch</a><a href="../fr/tutorial.html" lang="fr">Français</a><a href="../es/tutorial.html" lang="es">Español</a><a href="../pt-BR/tutorial.html" lang="pt-BR">Português</a></nav></header>
+<main id="content">
+<p class="updated">Obrel 1.1.0</p>
+<h1>用 Obrel 製作第一部影片</h1>
+<p class="lead">連接你選擇的服務商，用一句提示詞生成片段，再在本機預覽成片。</p>
+<div class="layout" id="contents">
+<aside class="toc"><strong>本頁目錄</strong><ol>
+<li><a href="#chapter-1">準備 API 金鑰</a></li>
+<li><a href="#chapter-2">在 Obrel 新增服務商</a></li>
+<li><a href="#chapter-3">建立第一個節點工作流程</a></li>
+<li><a href="#chapter-4">匯出影片與常見問題</a></li>
+</ol></aside>
+<article class="article">
+<section id="chapter-1" aria-labelledby="heading-1">
+<h2 id="heading-1"><span aria-hidden="true">01</span>準備 API 金鑰</h2>
+<div class="detail">
+<ol class="steps">
+<li>在你選定的服務商官網註冊或登入，前往開發者主控台，查看模型的使用權限、價格與資料處理條款。服務商會依自己的計費規則向你的帳戶收費。</li>
+<li>在金鑰管理頁面建立 API 金鑰，複製後妥善保管。請勿在提示詞、螢幕截圖或客服訊息中透露金鑰。</li>
+<li>在服務商的 API 文件中找出 HTTPS 基底網址、正確的模型 ID 與協定類型。若要以非同步任務生成影片，還要確認提交路徑、狀態查詢路徑與結果欄位。</li>
+</ol>
+<figure>
+<a href="../guide/1.jpg" aria-label="放大英文介面截圖 · 準備 API 金鑰"><img src="../guide/1.jpg" alt="準備 API 金鑰">
+<span>放大英文介面截圖</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<h2 id="heading-2"><span aria-hidden="true">02</span>在 Obrel 新增服務商</h2>
+<div class="detail">
+<ol class="steps">
+<li>點按齒輪圖示開啟「設定」，選擇「新增服務商」。在「服務商名稱」輸入容易辨識的名稱。</li>
+<li>在「Base URL」輸入可信任的 HTTPS 網址，依照文件保留版本號，例如 <code>https://api.example.com/v1</code>。在「API 金鑰」貼上金鑰。金鑰只會儲存在本機的鑰匙圈中，驗證身分時會直接傳送至所選的主機。</li>
+<li>在「模型 ID」輸入正確的 ID，多個 ID 請用半形逗號分隔。在「協定」中，文字（<code>chat/completions</code>）或圖片（<code>images/generations</code>）請選「相容 OpenAI」，以非同步方式生成影片則選「非同步任務」。</li>
+<li>非同步影片 API 須支援 <code>Bearer</code> 驗證，並能接收 model、prompt、duration 和 resolution。「提交路徑」預設為 tasks，「狀態查詢路徑」預設為 <code>tasks/{id}</code>。Obrel 會將 <code>{id}</code> 替換為實際的任務 ID。</li>
+<li>核對 API 回應中的欄位。「任務 ID 欄位」預設為 id，「狀態欄位」預設為 status，「結果欄位」預設為 <code>output.url</code>，表示讀取 output 內的 url。這個 HTTPS 連結必須能直接下載結果，無須另附 API 金鑰。</li>
+<li>點按「儲存」。編輯時，將金鑰欄位留白即可沿用原有金鑰。若變更網址、API 路徑或協定，請重新輸入金鑰。</li>
+</ol>
+<figure>
+<a href="../guide/2.jpg" aria-label="放大英文介面截圖 · 在 Obrel 新增服務商"><img src="../guide/2.jpg" alt="在 Obrel 新增服務商">
+<span>放大英文介面截圖</span></a>
+<a href="../guide/2b.jpg" aria-label="放大英文介面截圖 · 在 Obrel 新增服務商"><img src="../guide/2b.jpg" alt="在 Obrel 新增服務商">
+<span>放大英文介面截圖</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<h2 id="heading-3"><span aria-hidden="true">03</span>建立第一個節點工作流程</h2>
+<div class="detail">
+<ol class="steps">
+<li>開啟「節點庫」，或從「…」選單選擇「尋找節點…」。新增「文字」節點，在「檢查器」中輸入一句提示詞，例如「清晨，一艘紙船漂浮在池塘上」。</li>
+<li>使用與 OpenAI 相容的圖片模型時，請新增「文字生成圖片」。Obrel 會將生成的圖片轉為 2 秒的靜態影片。使用非同步影片模型時，請新增「文字生成影片」。</li>
+<li>選取生成節點，在「檢查器」中點按「提示詞」旁的「連接」，選擇剛才新增的「文字」節點。再從「服務商與模型」選擇支援這項任務的服務商與模型。</li>
+<li>點按「儲存專案」並選擇資料夾。開啟「核對請求」，確認接收方、輸入內容、金鑰用途、資料處理條款與費用。若你同意，請逐一勾選四個項目，再點按「同意並生成」。</li>
+<li>若要先製作分鏡，可將「文字」連接到「分鏡（API）」，並選擇相容的文字模型。生成後點按「新增可編輯的提示詞節點」，即可逐一修改各個鏡頭的提示詞。</li>
+</ol>
+<figure>
+<a href="../guide/3.jpg" aria-label="放大英文介面截圖 · 建立第一個節點工作流程"><img src="../guide/3.jpg" alt="建立第一個節點工作流程">
+<span>放大英文介面截圖</span></a>
+</figure>
+</div>
+</section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<h2 id="heading-4"><span aria-hidden="true">04</span>匯出影片與常見問題</h2>
+<div class="detail">
+<ol class="steps">
+<li>生成完成後，新增「匯出影片」節點。點按「影片」旁的「連接」，選擇生成節點產生的片段。點按「執行」（▶）預覽成片，再點按「儲存專案」。</li>
+<li>含有 AI 生成素材的影片只能儲存在 <code>.obrel</code> 專案中，供本機審片。影片若完全使用非 AI 素材且通過匯出檢查，即可從「…」選單選擇「儲存影片…」，再選擇資料夾另存影片。</li>
+<li>若顯示金鑰無效，請檢查主機位址、帳戶與模型的使用權限。若金鑰已過期或遭撤銷，請在「設定」中更換金鑰。</li>
+<li>若顯示餘額不足，請登入服務商的計費主控台，確認帳戶餘額、用量上限與剩餘額度後再試。</li>
+<li>若任務失敗，請選取生成節點，在「檢查器」中查看訊息。若有「繼續原任務」按鈕，可點按以查詢進度。若不確定是否已提交，請先到服務商的主控台確認。Obrel 不會自動重新提交，另行提交可能會再次收費。</li>
+</ol>
+<figure>
+<a href="../guide/4.jpg" aria-label="放大英文介面截圖 · 匯出影片與常見問題"><img src="../guide/4.jpg" alt="匯出影片與常見問題">
+<span>放大英文介面截圖</span></a>
+</figure>
+</div>
+</section>
+<a href="#contents">↑ 返回目錄</a>
+</article></div></main>
+<footer><p>Obrel · Tianming Xu</p><p>聯絡我們　<a href="mailto:x16737761193@gmail.com">x16737761193@gmail.com</a></p><div class="references"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener">網站代管服務商的隱私權聲明</a></div></footer></body></html>
